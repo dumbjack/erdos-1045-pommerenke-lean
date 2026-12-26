@@ -1,0 +1,26 @@
+schema_version: "0.4"
+title: "Pommerenke's Upper Bound for Erdős Problem 1045 (Distance Products of Diameter-2 Point Sets)"
+description: >
+  Lean 4 formalization by Gemini Neon of Pommerenke's (1961) upper bound
+  (Erdos1045.erdos_1045.variants.pommerenke from google-deepmind/formal-conjectures):
+  for every n ≥ 1, the maximum ordered pairwise distance product M(n) of n points in ℂ
+  of diameter at most 2 satisfies M(n) ≤ 4^n * n^n (explicit constant C = 4), proved via
+  Euler's log-cosine integral, angular projection onto [-1, 1], Chebyshev-Vandermonde
+  determinants, and Hadamard's determinant inequality.
+authors:
+  - name: "Hong Haomiao (洪浩淼)"
+    github: "dumbjack"
+    email: "281856524+dumbjack@users.noreply.github.com"
+  - name: "Gemini Neon"
+    role: "AI formalization"
+source:
+  repository: "https://github.com/google-deepmind/formal-conjectures"
+  file: "FormalConjectures/ErdosProblems/1045.lean"
+  theorems:
+    - "Erdos1045.erdos_1045.variants.pommerenke"
+references:
+  - "Ch. Pommerenke, On metric properties of complex polynomials, Michigan Math. J. 8 (1961), 97-115."
+  - "P. Erdős, F. Herzog, and G. Piranian, Metric properties of polynomials, J. Analyse Math. 6 (1958), 125-148."
+lean_version: "leanprover/lean4:v4.36.0"
+mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+license: "Apache-2.0"
