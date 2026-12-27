@@ -4,5 +4,10 @@
   "theorem_names": [
     "Erdos1045.erdos_1045.variants.pommerenke"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
