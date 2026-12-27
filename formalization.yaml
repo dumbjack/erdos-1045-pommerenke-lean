@@ -1,26 +1,87 @@
-schema_version: "0.4"
-title: "Pommerenke's Upper Bound for Erdős Problem 1045 (Distance Products of Diameter-2 Point Sets)"
-description: >
-  Lean 4 formalization by Gemini Neon of Pommerenke's (1961) upper bound
-  (Erdos1045.erdos_1045.variants.pommerenke from google-deepmind/formal-conjectures):
-  for every n ≥ 1, the maximum ordered pairwise distance product M(n) of n points in ℂ
-  of diameter at most 2 satisfies M(n) ≤ 4^n * n^n (explicit constant C = 4), proved via
-  Euler's log-cosine integral, angular projection onto [-1, 1], Chebyshev-Vandermonde
-  determinants, and Hadamard's determinant inequality.
-authors:
-  - name: "Hong Haomiao (洪浩淼)"
-    github: "dumbjack"
-    email: "281856524+dumbjack@users.noreply.github.com"
-  - name: "Gemini Neon"
-    role: "AI formalization"
-source:
-  repository: "https://github.com/google-deepmind/formal-conjectures"
-  file: "FormalConjectures/ErdosProblems/1045.lean"
-  theorems:
-    - "Erdos1045.erdos_1045.variants.pommerenke"
-references:
-  - "Ch. Pommerenke, On metric properties of complex polynomials, Michigan Math. J. 8 (1961), 97-115."
-  - "P. Erdős, F. Herzog, and G. Piranian, Metric properties of polynomials, J. Analyse Math. 6 (1958), 125-148."
-lean_version: "leanprover/lean4:v4.36.0"
-mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-license: "Apache-2.0"
+version: v0.4
+project:
+  name: Pommerenke's Upper Bound for Erdős Problem 1045 (Distance Products of Diameter-2
+    Point Sets)
+  description: 'Lean 4 formalization by Gemini Neon of Pommerenke''s (1961) upper
+    bound (Erdos1045.erdos_1045.variants.pommerenke from google-deepmind/formal-conjectures):
+    for every n ≥ 1, the maximum ordered pairwise distance product M(n) of n points
+    in ℂ of diameter at most 2 satisfies M(n) ≤ 4^n * n^n (explicit constant C = 4),
+    proved via Euler''s log-cosine integral, angular projection onto [-1, 1], Chebyshev-Vandermonde
+    determinants, and Hadamard''s determinant inequality.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CV
+  msc2020:
+  - 30C15
+sources:
+- title: On metric properties of complex polynomials
+  authors:
+  - Christian Pommerenke
+  location: https://doi.org/10.1307/MMJ/1028998561
+  type: paper
+  relationship: formalizes
+  note: Ch. Pommerenke, On metric properties of complex polynomials, Michigan Math.
+    J. 8 (1961), 97-115.
+- title: Metric properties of polynomials
+  authors:
+  - Paul Erdős
+  - Fritz Herzog
+  - George Piranian
+  location: J. Analyse Math. 6 (1958), 125–148
+  type: paper
+  relationship: background
+  note: P. Erdős, F. Herzog, and G. Piranian, Metric properties of polynomials, J.
+    Analyse Math. 6 (1958), 125-148.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1045.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1045.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): Erdos1045.erdos_1045.variants.pommerenke.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1045.lean
+  relationship: adapts
+  note: Adapted the statement(s) of Erdos1045.erdos_1045.variants.pommerenke for the
+    standalone challenge.
+status:
+  scope: 'Lean 4 formalization by Gemini Neon of Pommerenke''s (1961) upper bound
+    (Erdos1045.erdos_1045.variants.pommerenke from google-deepmind/formal-conjectures):
+    for every n ≥ 1, the maximum ordered pairwise distance product M(n) of n points
+    in ℂ of diameter at most 2 satisfies M(n) ≤ 4^n * n^n (explicit constant C = 4),
+    proved via Euler''s log-cosine integral, angular projection onto [-1, 1], Chebyshev-Vandermonde
+    determinants, and Hadamard''s determinant inequality.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos1045
+  statements:
+  - name: erdos_1045.variants.pommerenke
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/1045.lean.
